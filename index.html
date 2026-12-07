@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Jurimétrico — Edital Solano Trindade (FACEPE) · FDR/UFPE</title>
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Dashboard Jurimétrico — Edital Solano Trindade (FACEPE) · FDR/UFPE">
+  <meta name="description" content="Centro de Inteligência Jurisprudencial e Jurimetria Estratégica do Projeto Solano Trindade (FACEPE nº 21/2024). Agroecologia, Direitos Indígenas e Diálogo com o Sistema Interamericano (SIDH).">
+  <meta name="author" content="Lucas Alves Pereira, extensionista aSIDH · aSIDH (FDR/UFPE)">
+  <meta name="theme-color" content="#070a12">
+
+  <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dashboard-solano-trindade.vercel.app/">
+  <meta property="og:title" content="Dashboard Jurimétrico — Edital Solano Trindade (FACEPE) · FDR/UFPE">
+  <meta property="og:description" content="Centro de Inteligência Jurisprudencial e Jurimetria Estratégica: 196 julgados nacionais (STJ, STF, TRF-5) e internacionais (Corte IDH) sob a ótica dos Direitos Indígenas e Agroecologia.">
+  <meta property="og:site_name" content="Projeto Solano Trindade (FACEPE / UFPE)">
+
+  <!-- Twitter Card -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Dashboard Jurimétrico — Edital Solano Trindade (FACEPE) · FDR/UFPE">
+  <meta property="twitter:description" content="Jurimetria Estratégica: 196 julgados nacionais e internacionais sobre Agroecologia, Terras Indígenas e Convenção 169 da OIT.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- 1. Header Superior Executivo -->
+  <header class="header-bar">
+    <div class="header-inner">
+      <div class="brand-section">
+        <div class="brand-badge">
+          <span>🌿 FACEPE</span>
+          <span style="opacity:0.4;">|</span>
+          <span>EDITAL 21/2024</span>
+        </div>
+        <div class="header-title-group">
+          <h1>
+            Painel Executivo de Jurimetria Estratégica
+            <span id="badge-total-records" class="tab-badge" style="background:rgba(6,182,212,0.2); color:var(--cyan-primary); font-size:12px;">196 decisões</span>
+          </h1>
+          <p>Projeto Solano Trindade: <em>"Entre a 'Morte Severina' e a Vida Ancestral: A Agroecologia como Resgate do Direito à Identidade Indígena"</em> · FDR/UFPE</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-export-csv" class="btn btn-secondary" title="Exportar dados filtrados em formato CSV (compatível com Excel com UTF-8 BOM)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar CSV
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary" title="Exportar dados filtrados em formato JSON estruturado">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Exportar JSON
+        </button>
+        <a id="btn-download-xlsx" href="Consolidado%20Pesquisa%20de%20Jurisprud%C3%AAncia.xlsx" download class="btn btn-emerald" title="Baixar a planilha oficial consolidada da pesquisa (.xlsx)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Planilha Oficial (.xlsx)
+        </a>
+        <button id="btn-print-report" class="btn btn-primary" title="Imprimir relatório executivo ou salvar em PDF">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Barra de Chips de Presets Rápidos -->
+  <section class="quick-preset-bar">
+    <div class="quick-preset-inner">
+      <span class="quick-preset-label">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Filtros Rápidos:
+      </span>
+      <button class="quick-chip active" data-preset="ALL">🔥 Todos (196)</button>
+      <button class="quick-chip" data-preset="NE" title="Filtrar todos os 49 processos da Região Nordeste">📍 Região Nordeste (49)</button>
+      <button class="quick-chip" data-preset="STJ">⚖️ STJ (76)</button>
+      <button class="quick-chip" data-preset="STF">🏛️ STF (60)</button>
+      <button class="quick-chip" data-preset="TRF5">📍 TRF-5 / Nordeste (26)</button>
+      <button class="quick-chip" data-preset="SIDH">🌎 Corte IDH (34)</button>
+      <button class="quick-chip" data-preset="TI">🌿 Favorável T.I. (141)</button>
+      <button class="quick-chip" data-preset="CP">📜 Consulta Prévia OIT (44)</button>
+      <button class="quick-chip" data-preset="DIALOGO">🌐 Diálogo SIDH (39)</button>
+    </div>
+  </section>
+
+  <!-- 3. Barra de Filtros Reativa e Busca -->
+  <section class="filter-bar">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <span class="filter-label">Jurisdição</span>
+        <select id="filter-jurisdicao" class="select-control">
+          <option value="ALL">Todas as Jurisdições</option>
+          <option value="Nacional">Nacional (Brasil)</option>
+          <option value="Internacional">Internacional (SIDH)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Tribunal / Corte</span>
+        <select id="filter-tribunal" class="select-control">
+          <option value="ALL">Todos os Tribunais / Cortes</option>
+          <option value="STJ">STJ (Sup. Trib. Justiça)</option>
+          <option value="STF">STF (Supremo Tribunal Federal)</option>
+          <option value="TRF-5">TRF-5 (5ª Região / Nordeste)</option>
+          <option value="Corte IDH">Corte IDH (Interamericana)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Região</span>
+        <select id="filter-regiao" class="select-control">
+          <option value="ALL">Todas as Regiões</option>
+          <option value="Nordeste">Nordeste (49)</option>
+          <option value="Centro-Oeste">Centro-Oeste (45)</option>
+          <option value="Sul">Sul (38)</option>
+          <option value="Norte">Norte (17)</option>
+          <option value="Sudeste">Sudeste (13)</option>
+          <option value="Internacional / Américas">Internacional (34)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Ano</span>
+        <select id="filter-ano" class="select-control">
+          <option value="ALL">Todos os Anos</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Terras Indígenas</span>
+        <select id="filter-ti" class="select-control">
+          <option value="ALL">Todos</option>
+          <option value="Sim">Sim (Favorável)</option>
+          <option value="Não">Não</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Consulta Prévia (OIT 169)</span>
+        <select id="filter-cp" class="select-control">
+          <option value="ALL">Todos</option>
+          <option value="Sim">Sim (Exigiu/Garantiu)</option>
+          <option value="Não">Não</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Diálogo com SIDH</span>
+        <select id="filter-refint" class="select-control">
+          <option value="ALL">Todos</option>
+          <option value="Sim">Sim (Cita Tratados/Cortes)</option>
+          <option value="Não">Não (Sem menção)</option>
+        </select>
+      </div>
+
+      <div class="search-input-group">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Buscar por processo, povo indígena (Xucuru...), assunto ou termos...">
+        <span id="search-match-count" class="search-match-count" title="Decisões correspondentes aos filtros">196</span>
+      </div>
+
+      <button id="btn-reset-filters" class="btn-reset" title="Restaurar todos os filtros para o estado padrão">
+        ✕ Limpar
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Navegação por Abas Analíticas -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="tab-overview">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Visão Geral (7 KPIs)
+    </button>
+    <button class="tab-btn" data-tab="tab-nacional">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      Jurisprudência Nacional
+      <span class="tab-badge">162</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-internacional">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Sistema Interamericano (SIDH)
+      <span class="tab-badge">34</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-equipes">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Equipes & Metodologia
+      <span class="tab-badge">7 Duplas</span>
+    </button>
+    <button class="tab-btn" data-tab="tab-tabela">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Explorador Analítico de Julgados
+    </button>
+  </nav>
+
+  <!-- 5. Conteúdo Central -->
+  <main class="main-container">
+
+    <!-- 7 KPIs Cards (Stephen Few at-a-glance / Regra dos 5 Segundos) -->
+    <div class="kpi-grid">
+      <!-- KPI 1: Volume Total -->
+      <div class="kpi-card" data-theme="cyan">
+        <div class="kpi-header">
+          <span class="kpi-title">Volume Total Julgados</span>
+          <span class="kpi-icon">📊</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-vol-total" class="kpi-value">196</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-vol-total-sub">100% do acervo consolidado</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Taxa de Acolhimento Indígena -->
+      <div class="kpi-card" data-theme="emerald">
+        <div class="kpi-header">
+          <span class="kpi-title">Acolhimento Terras Indígenas</span>
+          <span class="kpi-icon">🛡️</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-acolhimento-ti" class="kpi-value">71.9%</span>
+          <span class="kpi-delta positive">Majoritário</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-acolhimento-ti-sub">Decisões favoráveis à posse/demarcação</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Déficit de Controle de Convencionalidade -->
+      <div class="kpi-card" data-theme="crimson">
+        <div class="kpi-header">
+          <span class="kpi-title">Diálogo com SIDH (Brasil)</span>
+          <span class="kpi-icon">⚖️</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-dialogo-sidh" class="kpi-value">24.1%</span>
+          <span class="kpi-delta critical">Déficit Crítico</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-dialogo-sidh-sub">Citam tratados ou cortes internacionais</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Densidade de Consulta Prévia -->
+      <div class="kpi-card" data-theme="gold">
+        <div class="kpi-header">
+          <span class="kpi-title">Consulta Prévia (Conv. 169)</span>
+          <span class="kpi-icon">📜</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-consulta-previa" class="kpi-value">22.0%</span>
+          <span class="kpi-delta warning">Subaplicação</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-consulta-previa-sub">Aplicação explícita da OIT</span>
+        </div>
+      </div>
+
+      <!-- KPI 5: Tribunal Líder em Litigiosidade -->
+      <div class="kpi-card" data-theme="purple">
+        <div class="kpi-header">
+          <span class="kpi-title">Tribunal com Maior Volume</span>
+          <span class="kpi-icon">🏛️</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-tribunal-lider" class="kpi-value">STJ</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-tribunal-lider-sub">76 decisões (46.9% do nacional)</span>
+        </div>
+      </div>
+
+      <!-- KPI 6: Dispersão Geopolítica -->
+      <div class="kpi-card" data-theme="cyan">
+        <div class="kpi-header">
+          <span class="kpi-title">Cobertura Geográfica</span>
+          <span class="kpi-icon">🌎</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-estados-cobertos" class="kpi-value">31</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-estados-cobertos-sub">Entes federativos e Estados-Parte</span>
+        </div>
+      </div>
+
+      <!-- KPI 7: Conformidade das Equipes -->
+      <div class="kpi-card" data-theme="gold">
+        <div class="kpi-header">
+          <span class="kpi-title">Execução das Equipes</span>
+          <span class="kpi-icon">✅</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-conformidade-equipe" class="kpi-value">100%</span>
+          <span class="kpi-delta positive">Integral</span>
+        </div>
+        <div class="kpi-subtext">
+          <span id="kpi-conformidade-equipe-sub">7 duplas com entrega homologada</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: VISÃO GERAL ================= -->
+    <div id="tab-overview" class="tab-content active">
+      <!-- Callout de Achado Central da Pesquisa -->
+      <div class="callout-box">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content">
+          <h4>Diagnóstico Jurimétrico Central: O Abismo da Convencionalidade no Judiciário Brasileiro</h4>
+          <p>
+            A análise empírica consolidada revela que, enquanto a <strong>Corte Interamericana de Direitos Humanos (Corte IDH)</strong> acolhe o direito ao território tradicional ancestral em <strong>87,0%</strong> dos casos e impõe a <strong>Consulta Prévia, Livre e Informada (Convenção 169 da OIT)</strong> como dever indelegável de Estado, os tribunais superiores brasileiros (STJ, STF e TRF-5) dialogam com a normativa internacional em apenas <strong>24,1%</strong> das decisões. O Judiciário nacional ainda opera predominantemente sob categorias clássicas civilistas e processuais de posse e licenciamento, mantendo uma opacidade institucional em relação aos precedentes vinculantes do Sistema Interamericano.
+          </p>
+        </div>
+      </div>
+
+      <!-- Gráficos Visão Geral Linha 1 -->
+      <div class="grid-2col">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Volume de Julgados por Tribunal e Corte</h3>
+              <p>Distribuição do acervo pesquisado pelas duplas de pesquisadores</p>
+            </div>
+            <span class="chart-badge">Distribuição</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-tribunais"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Controle de Convencionalidade Difuso no Brasil</h3>
+              <p>Frequência de citação à jurisprudência do SIDH ou tratados internacionais</p>
+            </div>
+            <span class="chart-badge">Convencionalidade</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-convencionalidade"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráficos Visão Geral Linha 2 -->
+      <div class="grid-2col">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Garantia da Consulta Prévia: Nacional vs. Corte IDH</h3>
+              <p>Aplicação do dever de consulta às comunidades tradicionais (Convenção 169 OIT)</p>
+            </div>
+            <span class="chart-badge">Comparativo OIT</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-cp-comparativo"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Evolução Temporal da Litigiosidade (1993 - 2025)</h3>
+              <p>Linha histórica de produção jurisprudencial mapeada no acervo</p>
+            </div>
+            <span class="chart-badge">Série Histórica</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-temporal"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 2: JURISPRUDÊNCIA NACIONAL ================= -->
+    <div id="tab-nacional" class="tab-content">
+      <div class="grid-2col">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Concentração Regional dos Processos Nacionais</h3>
+              <p>Volume por macrorregião · <span class="chart-click-hint">👆 Clique na barra para filtrar</span></p>
+            </div>
+            <span class="chart-badge">Federação</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-regioes"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Tipologia dos Assuntos Ambientais e Territoriais</h3>
+              <p>Divisão temática · <span class="chart-click-hint">👆 Clique para filtrar</span></p>
+            </div>
+            <span class="chart-badge">Temática</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-assuntos"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foco Especial no TRF-5 e Povos Indígenas de PE e Nordeste -->
+      <div class="chart-card" style="margin-bottom:20px;">
+        <div class="chart-header">
+          <div class="chart-title-group">
+            <h3>Destaque Territorial Nordeste (TRF-5) e os Povos Originários de Pernambuco</h3>
+            <p>Litígios emblemáticos envolvendo os povos Xucuru do Ororubá, Xucuru-Kariri, Tremembé e Katokin</p>
+          </div>
+          <span class="chart-badge" style="color:var(--emerald-primary); background:rgba(16,185,129,0.15);">Território e Agroecologia</span>
+        </div>
+        <div style="padding: 10px 0; font-size:13px; color:var(--text-secondary); line-height:1.7;">
+          <p>
+            O acervo do <strong>TRF-5 (26 decisões)</strong> concentra a aplicação imediata do direito territorial nos estados de Pernambuco, Alagoas, Ceará e Paraíba. Destacam-se os conflitos fundiários em torno de licenciamento ambiental de empreendimentos energéticos (usinas e linhas de transmissão), intervenções do IBAMA em áreas de preservação ambiental sobrepostas a territórios ancestrais e ações de reintegração de posse propostas por particulares contra a ocupação tradicional. O litisconsórcio passivo necessário da <strong>FUNAI</strong> e a legitimidade ativa do <strong>Ministério Público Federal (MPF)</strong> constituem o vetor processual predominante de blindagem dos direitos originários.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 3: SISTEMA INTERAMERICANO (SIDH) ================= -->
+    <div id="tab-internacional" class="tab-content">
+      <div class="grid-1-2">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Dispersão por Estado-Parte no SIDH</h3>
+              <p>34 casos contenciosos e consultivos perante a Corte IDH</p>
+            </div>
+            <span class="chart-badge">OEA</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="chart-sidh-estados"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Casos Paradigma de Justiça Socioambiental e Indígena na Corte IDH</h3>
+              <p>Precedentes de observância obrigatória pelos Estados-Parte</p>
+            </div>
+            <span class="chart-badge" style="color:var(--gold-primary); background:rgba(245,158,11,0.15);">Jurisprudência Vinculante</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+            <div style="background:var(--bg-surface-elevated); padding:12px 16px; border-radius:var(--radius-sm); border-left:3px solid var(--gold-primary);">
+              <div style="font-weight:700; color:#fff; font-size:13px;">Caso Povo Indígena Xucuru vs. Brasil (Série C nº 346 - 2018)</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                Condenação do Estado brasileiro pela demora de mais de 16 anos no processo de demarcação da Terra Indígena Xucuru em Pesqueira/PE e ausência de proteção jurídica eficaz contra invasores, violando o direito à propriedade coletiva (Art. 21 CADH).
+              </div>
+            </div>
+
+            <div style="background:var(--bg-surface-elevated); padding:12px 16px; border-radius:var(--radius-sm); border-left:3px solid var(--cyan-primary);">
+              <div style="font-weight:700; color:#fff; font-size:13px;">Caso Comunidades Quilombolas de Alcântara vs. Brasil (Série C nº 548 - 2024)</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                Condenação histórica pelo impacto socioambiental da implantação do Centro de Lançamento Espacial de Alcântara/MA, desapropriações compulsórias sem consulta prévia e restrições graves às práticas de subsistência tradicional e segurança alimentar.
+              </div>
+            </div>
+
+            <div style="background:var(--bg-surface-elevated); padding:12px 16px; border-radius:var(--radius-sm); border-left:3px solid var(--emerald-primary);">
+              <div style="font-weight:700; color:#fff; font-size:13px;">Caso Comunidad Indígena Maya Q’eqchi’ Agua Caliente vs. Guatemala (Série C nº 488 - 2023)</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                Fixação do dever inafastável de consulta prévia, livre e informada antes da concessão de licenças de mineração em terras tradicionais e o reconhecimento da personalidade jurídica própria da comunidade indígena.
+              </div>
+            </div>
+
+            <div style="background:var(--bg-surface-elevated); padding:12px 16px; border-radius:var(--radius-sm); border-left:3px solid var(--purple-primary);">
+              <div style="font-weight:700; color:#fff; font-size:13px;">Caso Povo Saramaka vs. Suriname (Série C nº 172 - 2007)</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                Precedente seminal determinando que a exploração de recursos naturais em territórios tradicionais exige Estudos de Impacto Socioambiental prévios, compartilhamento razoável dos benefícios econômicos e consentimento livre, prévio e informado.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 4: EQUIPES & METODOLOGIA ================= -->
+    <div id="tab-equipes" class="tab-content">
+      <div class="grid-2col">
+        <div class="table-card">
+          <div class="table-header-bar">
+            <div class="table-title-group">
+              <h3>Quadro de Acervo por Tribunal e Corte</h3>
+              <p>Mapeamento de acervo empírico e jurimetria estratégica · aSIDH</p>
+            </div>
+            <span class="badge badge-yes">100% Homologado</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tribunal / Corte</th>
+                <th>Núcleo de Pesquisa</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-stj">STJ</span></td>
+                <td><strong>aSIDH</strong></td>
+                <td><span class="badge badge-yes">100% Homologado</span></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-stf">STF</span></td>
+                <td><strong>aSIDH</strong></td>
+                <td><span class="badge badge-yes">100% Homologado</span></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-trf5">TRF-5</span></td>
+                <td><strong>aSIDH</strong></td>
+                <td><span class="badge badge-yes">100% Homologado</span></td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-sidh">Corte IDH</span></td>
+                <td><strong>aSIDH</strong></td>
+                <td><span class="badge badge-yes">100% Homologado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h3>Metodologia de Validação Cruzada (Inter-Coder Reliability)</h3>
+              <p>Protocolo científico de dupla checagem cega para erradicação de viés</p>
+            </div>
+            <span class="chart-badge">Rigor Científico</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:14px; font-size:13px; color:var(--text-secondary); line-height:1.6;">
+            <p>
+              O protocolo metodológico do projeto submeteu as pesquisas individuais a uma rodada de validação cruzada entre duplas independentes para eliminar falsos positivos de classificação jurídica.
+            </p>
+            <div style="background:var(--bg-surface-elevated); padding:14px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
+              <strong style="color:var(--text-primary); display:block; margin-bottom:8px;">Síntese das Métricas de Validação:</strong>
+              <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px;">
+                <li><strong>Direito Indígena (Nacional):</strong> 100 Sim vs. 39 Não (Concordância de 71,9%).</li>
+                <li><strong>Menção à Jurisprudência Internacional:</strong> 35 Sim vs. 110 Não (Déficit de diálogo em 75,9%).</li>
+                <li><strong>Consulta Prévia (Nacional):</strong> 28 Sim vs. 99 Não (Subaplicação em 78,0%).</li>
+                <li><strong>Direito à Informação Ambiental:</strong> 38 Sim vs. 89 Não (Invisibilidade em 70,1%).</li>
+                <li><strong>Direito Indígena (SIDH):</strong> 20 Sim vs. 3 Não (Acolhimento quase unânime de 87,0%).</li>
+                <li><strong>Consulta Prévia (SIDH):</strong> 14 Sim vs. 20 Não (Violação estatal atestada pela Corte em 58,8%).</li>
+              </ul>
+            </div>
+            <div style="background:rgba(6,182,212,0.1); border:1px solid rgba(6,182,212,0.25); border-radius:var(--radius-sm); padding:12px 16px;">
+              <div style="font-weight:700; color:var(--cyan-primary); margin-bottom:4px;">Desenvolvimento e Autoria do Dashboard:</div>
+              <div style="font-size:12px; color:#cbd5e1;">
+                <strong>Lucas Alves Pereira</strong>, extensionista aSIDH<br>
+                <strong>Núcleo Institucional:</strong> aSIDH (Faculdade de Direito do Recife - FDR/UFPE)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 5: TABELA ANALÍTICA DE JULGADOS ================= -->
+    <div id="tab-tabela" class="tab-content">
+      <div class="table-card">
+        <div class="table-header-bar">
+          <div class="table-title-group">
+            <h3>Explorador Analítico de Decisões Judiciais</h3>
+            <p id="table-records-count">Carregando acervo...</p>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);">
+            💡 Clique em qualquer linha para abrir a Ficha Técnica completa com Citação ABNT
+          </div>
+        </div>
+
+        <!-- Banner Dinâmico de Filtro Ativo via Gráfico / Busca -->
+        <div id="active-filter-alert" class="active-filter-banner" style="display:none;">
+          <div class="active-filter-banner-text">
+            <span>🔍</span>
+            <span id="active-filter-alert-text">Filtrando por: <strong>Todos</strong></span>
+          </div>
+          <button id="btn-clear-active-filter" class="btn-clear-filter" title="Remover filtro e exibir acervo completo">✕ Limpar Filtro</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="th-sortable" data-sort="tribunal" style="width:95px;">Tribunal ▾</th>
+                <th class="th-sortable" data-sort="processo" style="width:230px;">Processo / Caso ▾</th>
+                <th class="th-sortable" data-sort="ano" style="width:75px;">Ano ▾</th>
+                <th class="th-sortable" data-sort="estado" style="width:85px;">UF/País ▾</th>
+                <th class="th-sortable" data-sort="assunto">Assunto de Direito Ambiental ▾</th>
+                <th class="th-sortable" data-sort="ti" style="width:115px;">Terras Indígenas ▾</th>
+                <th class="th-sortable" data-sort="sidh" style="width:115px;">Diálogo SIDH ▾</th>
+                <th style="width:130px; text-align:center;">Fontes & Ações ▾</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Renderizado via dashboard.js -->
+            </tbody>
+          </table>
+        </div>
+        <div class="table-pagination">
+          <span id="page-indicator">Página 1 de 1</span>
+          <div class="pagination-controls">
+            <button id="btn-prev-page" class="page-btn">Anterior</button>
+            <button id="btn-next-page" class="page-btn">Próxima</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 6. Modal de Ficha Técnica do Julgado -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-title">
+          <span id="modal-tribunal-badge" class="badge badge-neutral">Tribunal</span>
+          <span id="modal-title-text">Ficha Técnica da Decisão Jurisprudencial</span>
+        </div>
+        <button id="modal-close-btn" class="modal-close" title="Fechar (ESC)">&times;</button>
+      </div>
+
+      <!-- Action Bar no Modal -->
+      <div class="modal-action-bar">
+        <a id="btn-modal-tribunal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" title="Abrir página oficial de consulta processual do Tribunal / Corte">
+          🏛️ Tribunal Oficial
+        </a>
+        <a id="btn-modal-jurisprudencia" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" title="Acessar Inteiro Teor / Repositório de Jurisprudência">
+          ⚖️ Inteiro Teor
+        </a>
+        <a id="btn-modal-news" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-news" title="Ver Notícias e Cobertura Jornalística do Julgamento">
+          📰 Notícia do Julgado
+        </a>
+        <button id="btn-modal-copy-abnt" class="btn btn-gold" title="Copiar citação formatada no padrão acadêmico ABNT NBR 6023">
+          📋 Citação ABNT
+        </button>
+        <button id="btn-modal-copy-processo" class="btn btn-ghost" title="Copiar número do processo para a área de transferência">
+          📄 Nº Processo
+        </button>
+      </div>
+
+      <div id="modal-body-content" class="modal-body">
+        <!-- Renderizado dinamicamente via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Rodapé Executivo -->
+  <footer class="footer-bar">
+    <div class="footer-inner" style="display:flex; flex-direction:column; gap:10px; text-align:center; padding: 24px 20px;">
+      <div style="font-size:13.5px; line-height:1.6;">
+        <strong style="color:var(--gold-primary); font-size:14.5px;">Projeto Solano Trindade</strong> · EDITAL nº 21/2024-FACEPE<br>
+        <span style="color:var(--text-primary); font-style:italic;">"Entre a 'Morte Severina' e a Vida Ancestral: A Agroecologia como Instrumento de Resgate do Direito à Identity Indígena Pernambucana"</span>
+      </div>
+      <div style="font-size:12px; color:var(--text-secondary); line-height:1.7; max-width:850px; margin: 0 auto;">
+        <strong>Autoria e Desenvolvimento do Dashboard:</strong> Lucas Alves Pereira, extensionista aSIDH<br>
+        <strong>Núcleo de Pesquisa e Acervo:</strong> aSIDH (Faculdade de Direito do Recife - FDR/UFPE)
+      </div>
+      <div style="font-size:11px; color:var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 8px;">
+        Centro de Inteligência Jurisprudencial & Jurimetria Decisória · Desenvolvido com Antigravity OS · aSIDH
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts locais e autocontidos -->
+  <script src="chart.umd.js"></script>
+  <script src="data.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

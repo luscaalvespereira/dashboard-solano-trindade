@@ -1,0 +1,8 @@
+﻿.vercel
+*.zip
+*.bat
+README_EXECUTIVO.md
+.backup_audit
+*.xlsx
+*.csv
+Dashboard_Solano_Trindade_FDR_UFPE.html

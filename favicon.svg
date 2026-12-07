@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gradLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="gradGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <!-- Background Badge -->
+  <rect width="64" height="64" rx="16" fill="#090d16" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="rgba(16, 185, 129, 0.3)" stroke-width="2" />
+  
+  <!-- Scales Pillar / Leaf stem -->
+  <path d="M32 12V52" stroke="url(#gradGold)" stroke-width="3" stroke-linecap="round" />
+  <path d="M22 52H42" stroke="url(#gradGold)" stroke-width="3" stroke-linecap="round" />
+  
+  <!-- Beam -->
+  <path d="M16 22H48" stroke="url(#gradGold)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="32" cy="22" r="3" fill="#fbbf24" />
+  
+  <!-- Left Pan (Leaf shape) -->
+  <path d="M16 22L11 34M16 22L21 34" stroke="url(#gradLeaf)" stroke-width="1.5" />
+  <path d="M10 34C10 40 22 40 22 34Z" fill="url(#gradLeaf)" />
+  
+  <!-- Right Pan (Leaf shape) -->
+  <path d="M48 22L43 34M48 22L53 34" stroke="url(#gradLeaf)" stroke-width="1.5" />
+  <path d="M42 34C42 40 54 40 54 34Z" fill="url(#gradLeaf)" />
+</svg>
